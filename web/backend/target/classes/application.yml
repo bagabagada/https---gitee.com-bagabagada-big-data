@@ -1,0 +1,52 @@
+server:
+  port: 8081
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+      force-response: true
+
+spring:
+  application:
+    name: pork-price-analysis
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/pork_price?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+  hadoop:
+    conf-dir: /etc/hadoop
+    resource-managers:
+      - yarn
+
+# HBase 配置
+hbase:
+  zookeeper-quorum: ${HBASE_ZOOKEEPER_QUORUM:hadoop101,hadoop102,hadoop103}
+  zookeeper-property:
+    clientPort: ${HBASE_ZK_PORT:2181}
+  namespace: pork_price
+
+# HDFS 配置
+hdfs:
+  namenode: "hdfs://${HDFS_NAMENODE_HOST:hadoop101}:${HDFS_NAMENODE_PORT:9000}"
+  path: /data
+
+# Spark 配置
+spark:
+  master: local[*]
+  appName: PorkPriceAnalysis
+
+# 调度配置
+scheduler:
+  cron:
+    crawl: "0 0 6 * * ?"    # 每天早上6点采集
+    etl: "0 30 6 * * ?"     # 每天早上6点半清洗
+    analysis: "0 0 7 * * ?" # 每天早上7点分析
+
+logging:
+  level:
+    com.bigdata: INFO
+    org.apache.hadoop: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%"

@@ -1,0 +1,50 @@
+# ============================================
+# 猪肉价格分析系统 - 定时任务配置
+# ============================================
+
+# 设置 PATH
+PATH=/usr/local/bin:/usr/bin:/bin
+
+# 项目根目录
+PROJECT_ROOT="/home/bigdata/pork-price-analysis"
+SCRIPTS_DIR="$PROJECT_ROOT/scheduler/scripts"
+
+# 采集日志目录
+LOG_DIR="$PROJECT_ROOT/logs"
+mkdir -p "$LOG_DIR"
+
+# ============================================
+# 定时任务说明
+# ============================================
+# - 数据采集: 每天早上 6:00 执行
+# - 数据清洗: 每天早上 6:30 执行
+# - 数据分析: 每天早上 7:00 执行
+# - 完整流程: 每天早上 8:00 执行
+# - 数据采集(历史数据): 每周六 2:00 执行
+
+# ============================================
+# 定时任务列表
+# ============================================
+
+# 数据采集 - 每天 6:00（默认 MAX_PAGE=700）
+0 6 * * * cd $SCRIPTS_DIR && bash crawl.sh >> $LOG_DIR/crawl_daily.log 2>&1
+
+# 数据清洗 - 每天 6:30
+30 6 * * * cd $SCRIPTS_DIR && bash etl.sh >> $LOG_DIR/etl_daily.log 2>&1
+
+# 数据分析 - 每天 7:00
+0 7 * * * cd $SCRIPTS_DIR && bash analysis.sh >> $LOG_DIR/analysis_daily.log 2>&1
+
+# 完整流程 - 每天 8:00
+0 8 * * * cd $SCRIPTS_DIR && bash run_all.sh >> $LOG_DIR/run_all_daily.log 2>&1
+
+# 历史数据采集 - 每周六 2:00（扩大翻页抓取范围）
+0 2 * * 6 cd $SCRIPTS_DIR && MAX_PAGE=1200 bash crawl.sh >> $LOG_DIR/crawl_weekly.log 2>&1
+
+# ============================================
+# 说明
+# ============================================
+# 1. 使用 crontab -e 编辑定时任务
+# 2. 使用 crontab -l 查看当前定时任务
+# 3. 日志文件位于 $LOG_DIR 目录
+# 4. 如需暂停任务，在任务前加 # 注释即可

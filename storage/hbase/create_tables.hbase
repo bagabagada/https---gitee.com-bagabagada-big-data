@@ -1,0 +1,10 @@
+create_namespace 'pork_price'
+
+create 'pork_price:clean_detail', 'base', 'price', 'meta'
+create 'pork_price:hot_query', 'base', 'stat', 'rank'
+create 'pork_price:analysis', 'base', 'stat', 'trend', 'rank'
+create 'pork_price:forecast', 'base', 'pred', 'feature'
+
+list_namespace_tables 'pork_price'
+
+exit

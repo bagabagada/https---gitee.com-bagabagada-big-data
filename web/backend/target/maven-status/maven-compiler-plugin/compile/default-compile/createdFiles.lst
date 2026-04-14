@@ -1,0 +1,13 @@
+com\bigdata\service\HBaseService.class
+com\bigdata\model\PriceRecord.class
+com\bigdata\service\DataHealthService.class
+com\bigdata\controller\ForecastController.class
+com\bigdata\service\AnalysisService.class
+com\bigdata\model\ForecastResult.class
+com\bigdata\controller\HealthController.class
+com\bigdata\controller\PriceController.class
+com\bigdata\PorkPriceApplication.class
+com\bigdata\service\PriceService.class
+com\bigdata\model\AnalysisResult.class
+com\bigdata\controller\AnalysisController.class
+com\bigdata\service\ForecastService.class
